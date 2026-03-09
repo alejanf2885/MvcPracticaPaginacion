@@ -1,0 +1,34 @@
+﻿@model List<Departamento>
+
+<div class="dropdown">
+    <button class="btn btn-primary dropdown-toggle shadow-sm px-4" type="button" id="btnDepartamentos" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-building me-2"></i>Departamentos
+    </button>
+
+    <ul class="dropdown-menu shadow border-0 mt-2" aria-labelledby="btnDepartamentos">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var departamento in Model)
+            {
+                <li>
+                    <a class="dropdown-item d-flex align-items-center py-2"
+                       asp-controller="Departamento"
+                       asp-action="Details"
+                       asp-route-id="@departamento.IdDept">
+                        <i class="bi bi-chevron-right text-secondary me-2" style="font-size: 0.75rem;"></i>
+                        @departamento.Nombre
+                    </a>
+                </li>
+            }
+        }
+        else
+        {
+            <li>
+                <span class="dropdown-item text-muted fst-italic py-2">
+                    No hay departamentos disponibles
+                </span>
+            </li>
+        }
+    </ul>
+</div>
